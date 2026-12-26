@@ -1,0 +1,31 @@
+#pragma once
+
+#include <vector>
+
+#include "game/hd_textures/HdMenu.h"
+
+namespace Mdk::Game::Menu
+{
+    // The Display page's items.
+    enum class DisplayItem { Mode, Resolution, Scale, VSync, FrameLimit, Backend, Gamma, WideScope };
+
+    // Which Display items a platform shows: a phone is always fullscreen on Vulkan, so it has
+    // no display mode, resolution or backend.
+    struct DisplayMenu
+    {
+        static std::vector<DisplayItem> Items(HdTextures::Host host)
+        {
+#if defined(__vita__) || defined(MDK_VITA_TEST)
+            // The original's brightness, and the scope's sides.
+            return {DisplayItem::Gamma, DisplayItem::WideScope};
+#endif
+            if (host == HdTextures::Host::Android)
+            {
+                return {DisplayItem::Scale, DisplayItem::VSync, DisplayItem::FrameLimit, DisplayItem::Gamma};
+            }
+
+            return {DisplayItem::Mode, DisplayItem::Resolution, DisplayItem::Scale, DisplayItem::VSync,
+                DisplayItem::FrameLimit, DisplayItem::Backend, DisplayItem::Gamma};
+        }
+    };
+}
