@@ -1715,8 +1715,8 @@ namespace Mdk::Game::Scripts
 
                 break;
             }
-            case 210: // set_2c0 (not identified)
-                obj.Value2c0 = Value(obj, o[0]);
+            case 210: // set_2c0: the size of the box that touches others
+                obj.TouchScale = Value(obj, o[0]);
                 break;
             case 199: // set_104 (not identified)
                 obj.Value104 = Value(obj, o[0]);
@@ -1769,10 +1769,10 @@ namespace Mdk::Game::Scripts
                 break;
             case 204: // avoid_objects: turns away from an object it overlaps
             {
-                auto box = _runtime->GetWorldBounds(obj);
+                auto box = _runtime->GetTouchBounds(obj);
                 for (const auto& other : _runtime->GetArenaObjects(obj))
                 {
-                    if ((other->Flags & (MdkObject::FlagNotSolid | MdkObject::FlagNotSolid2)) != 0 || !Intersects(box, _runtime->GetWorldBounds(*other)))
+                    if ((other->Flags & (MdkObject::FlagNotSolid | MdkObject::FlagNotSolid2)) != 0 || !Intersects(box, _runtime->GetTouchBounds(*other)))
                     {
                         continue;
                     }

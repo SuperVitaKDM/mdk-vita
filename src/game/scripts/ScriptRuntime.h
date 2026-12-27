@@ -974,6 +974,8 @@ namespace Mdk::Game::Scripts
         // World bounds of an object in its current pose (obj+0x198), or of a model-space box,
         // turned by its yaw.
         Formats::Box GetWorldBounds(MdkObject& obj, std::optional<Formats::Box> bounds = std::nullopt);
+        // The box that touches others: the whole one about its centre, by TouchScale (0x45de78 of MDK3DFX.EXE).
+        Formats::Box GetTouchBounds(MdkObject& obj);
 
         // Objects of the arena of an object, alive, other than it (for commands and counts).
         std::vector<std::shared_ptr<MdkObject>> GetArenaObjects(MdkObject& obj);
@@ -1101,6 +1103,8 @@ namespace Mdk::Game::Scripts
 
         nlohmann::json PackObject(Scripts::Snapshot& packer, MdkObject& obj);
 
+        // Saves before 2.0.22: new objects had 100 health, and a touch size of 0.
+        static void RepairOld(MdkObject& obj);
         // An object of a full save, without its variables yet (null when its model is gone).
         std::shared_ptr<MdkObject> Recreate(const nlohmann::json& entry);
 

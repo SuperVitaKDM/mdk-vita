@@ -7,7 +7,7 @@ project(mdk_real C CXX)
 include("$ENV{VITASDK}/share/vita.cmake" REQUIRED)
 set(VITA_APP_NAME "MDK Vita")
 set(VITA_TITLEID "MDKR00001")
-set(VITA_VERSION "02.21")
+set(VITA_VERSION "02.22")
 # The memory of a big game (365 MB).
 set(VITA_MKSFOEX_FLAGS "${VITA_MKSFOEX_FLAGS} -d ATTRIBUTE2=12")
 set(CMAKE_CXX_STANDARD 20)

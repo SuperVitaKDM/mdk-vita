@@ -35,7 +35,7 @@ extern "C" unsigned int sceUserMainThreadStackSize = 4 * 1024 * 1024;
 namespace
 {
     constexpr const char* UserFolder = "ux0:data/MDK/real";
-    constexpr const char* Build = "MDK Vita 2.0.21";
+    constexpr const char* Build = "MDK Vita 2.0.22";
 
     std::string InUser(const char* name) { return std::string(UserFolder) + "/" + name; }
 

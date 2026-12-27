@@ -106,7 +106,10 @@ namespace Mdk::Game::Objects
         Vector3 SpawnPosition{};
         // Position at the end of the previous frame (obj+0x180).
         Vector3 PreviousPosition{};
-        int Health = 100;
+        // A new object has 10 (0x458430 of MDK3DFX.EXE) until its scripts set_health: LEVEL3's
+        // HMO_10 dogs and CHMO_8 grunts have no more.
+        static constexpr int NewHealth = 10;
+        int Health = NewHealth;
         // The health set last by set_health (obj+0x2a2), the health bar's maximum.
         int MaxHealth = 0;
         bool Indestructible = false;
@@ -162,8 +165,10 @@ namespace Mdk::Game::Objects
         int ObeyLevel = 0;
         // Target mode (obj+7, opcode 251): 1 the aliens' target, 2 always targets Kurt.
         int TargetMode = 0;
-        // Values of opcodes 210 and 199 (obj+0x2c0, obj+0x104), not identified.
-        float Value2c0 = 0;
+        // The size of the box that touches others, of the whole one (obj+0x2c0, opcode 210):
+        // touch_damage and avoid_objects only (0x456758, 0x4601d4 of MDK3DFX.EXE).
+        float TouchScale = 1.f;
+        // Value of opcode 199 (obj+0x104), not identified.
         float Value104 = 0;
 
         // Movement state.

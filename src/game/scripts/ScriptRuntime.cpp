@@ -2593,7 +2593,7 @@ namespace Mdk::Game::Scripts
         constexpr int HurtsObjects = 2;
         constexpr int DiesOnHit = 1;
         constexpr int Untouchable = 0x820;
-        auto box = GetWorldBounds(obj);
+        auto box = GetTouchBounds(obj);
         auto hit = false;
         if ((targets & HurtsKurt) != 0)
         {
@@ -2934,6 +2934,14 @@ namespace Mdk::Game::Scripts
         }
 
         return false;
+    }
+
+    Box ScriptRuntime::GetTouchBounds(MdkObject& obj)
+    {
+        auto box = GetWorldBounds(obj);
+        auto center = Center(box);
+        auto half = Size(box) * 0.5f * obj.TouchScale;
+        return Box{center - half, center + half};
     }
 
     Box ScriptRuntime::GetWorldBounds(MdkObject& obj, std::optional<Box> bounds)

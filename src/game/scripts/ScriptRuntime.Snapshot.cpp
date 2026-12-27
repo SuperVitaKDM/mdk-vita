@@ -149,6 +149,7 @@ namespace Mdk::Game::Scripts
             if (created[i] != nullptr)
             {
                 packer.Unpack(*created[i], objects[i].at("variables"));
+                RepairOld(*created[i]);
             }
         }
 
@@ -200,6 +201,20 @@ namespace Mdk::Game::Scripts
 
         entry["variables"] = packer.Pack(obj);
         return entry;
+    }
+
+    void ScriptRuntime::RepairOld(MdkObject& obj)
+    {
+        constexpr int OldNewHealth = 100;
+        if (obj.MaxHealth == 0 && obj.Health > MdkObject::NewHealth && obj.Health <= OldNewHealth)
+        {
+            obj.Health = MdkObject::NewHealth;
+        }
+
+        if (obj.TouchScale == 0.0f)
+        {
+            obj.TouchScale = 1.0f;
+        }
     }
 
     std::shared_ptr<ScriptRuntime::MdkObject> ScriptRuntime::Recreate(const nlohmann::json& entry)
