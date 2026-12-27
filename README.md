@@ -105,8 +105,8 @@ The aim is to play like the original. These things were changed on purpose:
 - **It closes right away.** Check that `libshacccg.suprx` is in `ur0:data`.
 - **It doesn't offer the setup.** Turn on **Enable Unsafe Homebrew** in HENkaku Settings. The game plays
   the same without it.
-- **You skipped the setup and want it after all.** Delete `ux0:data/MDK/real/bubble.txt` and open the
-  game again.
+- **You pressed circle to skip the setup and the red logo is missing.** Delete `ux0:data/MDK/real/bubble.txt` and open the
+  game again and press x to finish setup
 - **The bubble or start page shows an old picture after an update.** Restart the Vita once.
 
 **Known issue:** in sniper mode, the background may look wrong on mirror-like surfaces.
