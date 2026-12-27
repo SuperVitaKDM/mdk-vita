@@ -167,6 +167,11 @@ namespace Mdk::Game::Menu
         Add(entry);
     }
 
+    void MenuItems::AddNote(const std::string& text)
+    {
+        _entries.back()->Note = text;
+    }
+
     void MenuItems::AddTitle(const std::string& text)
     {
         auto entry = std::make_shared<Entry>(text, Kind::Title, nullptr, nullptr);
@@ -472,6 +477,18 @@ namespace Mdk::Game::Menu
         }
 
         auto x = Alignment == Align::Left ? 0.f : (ScreenView::Size.X - width) / 2.f;
+        // Items and notes together are centred.
+        auto widestNote = 0;
+        for (const auto& e : _entries)
+        {
+            widestNote = Math::Max(widestNote, _fonts->Small->Width(Ascii(e->Note)));
+        }
+
+        if (widestNote > 0)
+        {
+            x = MathF::Max((ScreenView::Size.X - width - NoteGap - static_cast<float>(widestNote)) / 2.f, 0.f);
+        }
+
         for (auto i = 0; i < entries; i++)
         {
             // A scrolling page's rows off the list have no area (not drawn, not hit).
@@ -572,6 +589,10 @@ namespace Mdk::Game::Menu
             auto grow = entry->Grow * _textScale;
             auto x = entry->Area.X + (entry->Area.Width - font.Width(text) * grow) / 2.f;
             auto alpha = entry->Disabled ? DisabledAlpha : 1.f;
+            if (!entry->Note.empty())
+            {
+                _ui.View->Text(*_fonts->Small, Ascii(entry->Note), MathF::Round(entry->Area.X + entry->Area.Width + NoteGap), entry->Area.Y + baseline);
+            }
             _ui.View->Text(font, text, MathF::Round(x), entry->Area.Y + baseline, grow, alpha);
         }
 

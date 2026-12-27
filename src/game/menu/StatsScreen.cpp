@@ -103,6 +103,11 @@ namespace Mdk::Game::Menu
             _ui.Present(screenshot);
             if (_prompt->Closed())
             {
+                if (_prompt->Saved())
+                {
+                    _state.QuickSlot = _prompt->Name();
+                }
+
                 _prompt = nullptr;
                 NextPhase();
             }
@@ -207,7 +212,8 @@ namespace Mdk::Game::Menu
 
         _index = Math::Min(_index + 1, static_cast<int>(GameState::Order.size()) - 1);
         _state.Level = GameState::Order[_index];
-        _prompt = std::make_shared<SavePrompt>(_ui, _fonts, _saves, _state.Save(SaveKind::BeforeLevel), Flow::LevelFlow::SaveName(_state.Level));
+        _prompt = std::make_shared<SavePrompt>(_ui, _fonts, _saves, _state.Save(SaveKind::BeforeLevel), Flow::LevelFlow::SaveName(_state.Level),
+            _state.QuickSlot.value_or(""));
         _phase = Phase::Briefing;
         _image = nullptr;
     }

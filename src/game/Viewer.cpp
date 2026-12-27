@@ -915,7 +915,7 @@ namespace Mdk::Game
         auto json = _scripts->Capture();
         Console::WriteLine(std::format("snapshot hash {}, objects {}", Scripts::Snapshot::Hash(json), _scripts->Objects.size()));
         _snapshotPrompt = std::make_shared<Menu::SavePrompt>(_ui, std::make_shared<Menu::Fonts>(_renderer, *_ui.Fti, nullptr, _ui.CanvasMods()),
-            SaveGames::In(_ui.UserFolder()), SnapshotSave(json), name);
+            SaveGames::In(_ui.UserFolder()), SnapshotSave(json), name, _state.QuickSlot.value_or(""));
         _ui.Window().CaptureMouse(Capture::Off);
     }
 
@@ -953,6 +953,7 @@ namespace Mdk::Game
         }
 
         _state.Load(*save);
+        _state.QuickSlot = name;
         _state.Notice = "Game loaded";
         Console::WriteLine(std::format("Loaded game {}: level {}", *name, save->Level));
         _next = save->Kind == SaveKind::BeforeLevel ? Event::Briefing : Event::Play;

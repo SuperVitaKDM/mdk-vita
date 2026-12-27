@@ -1,5 +1,6 @@
 #pragma once
 
+#include <fstream>
 #include <optional>
 #include <string>
 #include <vector>
@@ -53,6 +54,48 @@ namespace Mdk::Game::Flow
 
         // Writes a save; false when it can't.
         bool Write(const std::string& name, const SaveGame& save);
+
+        // Writes a save bit by bit, for a bar: beside the old one, which goes only when the new one is whole.
+        //   NAME.tmp ─(all written)─► NAME.sav
+        class Writer
+        {
+        public:
+            Writer(const SaveGames& saves, const std::string& name, const SaveGame& save);
+
+            // Writes up to `part` (0 to 1) of it; false when it can't.
+            bool WriteTo(float part);
+
+            // The part written.
+            float Written() const;
+
+            // Puts it in the old one's place; false when it can't.
+            bool Finish();
+
+        private:
+            std::string _path, _temporary, _text;
+            std::ofstream _file;
+            size_t _written = 0;
+        };
+
+        bool Exists(const std::string& name) const;
+
+        // A save as a list shows it, read from the file's start alone (Level 0: not a save).
+        struct Entry
+        {
+            std::string Name;
+            int Level = 0;
+            std::string Time;
+        };
+
+        // The saves but LASTGAME, the newest first.
+        std::vector<Entry> Newest() const;
+
+        // `name` when no save has it, else the first free of SAVE1, SAVE2...
+        std::string FreeName(const std::string& name) const;
+
+        // A save's Time for people ("Dec 26, 2026  6:15 PM"), empty when it doesn't tell. The Vita keeps it
+        // in UTC, and it's shown in its own time zone.
+        static std::string When(const std::string& time);
 
         // A save, or null when it's missing or invalid.
         std::optional<SaveGame> Read(const std::string& name) const;

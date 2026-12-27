@@ -53,7 +53,8 @@ namespace Mdk::Game::Flow
         std::optional<FallCarry> Carry;
         // The level's state of a full save being loaded (JSON), until the level restores it.
         std::optional<std::string> Snapshot;
-        // This session's last full save (its name), quick load's first choice.
+        // This session's last save made or loaded (its name): quick load's first choice, and the one a save
+        // offers to write over first.
         std::optional<std::string> QuickSlot;
         // A HUD message the next level shows when it starts ("Game loaded"), once.
         std::optional<std::string> Notice;

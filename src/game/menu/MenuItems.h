@@ -64,6 +64,9 @@ namespace Mdk::Game::Menu
         // An item that can't be chosen (shown greyed).
         void AddDisabled(const std::string& text);
 
+        // A note beside the last item, in the small font (a column right of the items).
+        void AddNote(const std::string& text);
+
         // A line at full size that can't be selected ("Really Quit?", list titles).
         void AddTitle(const std::string& text);
 
@@ -178,6 +181,7 @@ namespace Mdk::Game::Menu
         static constexpr Vector4 ScrollTrack{1.f, 1.f, 1.f, 0.15f};
         static constexpr Vector4 ScrollThumb{1.f, 1.f, 1.f, 0.6f};
         static constexpr float Small = 0.65f;
+        static constexpr float NoteGap = 10.f;
         // 0.35 x 0.2 per tick.
         static constexpr float GrowRate = 0.07f * 30.f;
         static constexpr float DisabledAlpha = 0.5f;
@@ -220,6 +224,8 @@ namespace Mdk::Game::Menu
             std::function<std::string()> Label;
             float Grow = Small;
             RectangleF Area;
+            // Beside it, in the small font.
+            std::string Note;
 
             bool Selectable() const { return Kind == MenuItems::Kind::Item && !Disabled; }
         };

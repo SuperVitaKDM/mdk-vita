@@ -12,6 +12,7 @@ namespace Mdk::Game::Flow
     namespace
     {
         // DateTime.Now.ToString("s"): 2026-11-20T05:36:00, local time.
+        // On the Vita in UTC (it has no time zone for C); SaveGames::When shows it in the Vita's own.
         std::string SortableNow()
         {
             auto now = std::time(nullptr);

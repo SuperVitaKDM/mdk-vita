@@ -78,8 +78,11 @@ In menus, Cross accepts and Circle goes back.
 - **Between levels**, the game asks if you want to save.
 - **During a level**, press Start and choose **Quick save**.
 
-To name a save, use the D-pad: up and down change the letter or number, left and right move. A name
-can have 8 characters. Saving with a name you've already used replaces that save.
+Pick **New save** or one of your saves from the list. For a new one, press Cross to keep the name it
+suggests. Picking an old one asks before it's overwritten.
+
+To change the name of a new save, use the D-pad: up and down change the letter or number, left and right
+move. A name can have 8 characters.
 
 To load one, choose **Saved Game** in the main menu. To delete one, highlight it there, press Triangle
 and choose **Yes**.
@@ -97,6 +100,7 @@ The aim is to play like the original. These things were changed on purpose:
   can't jump while they fly.
 - Saves are named with the D-pad, as there's no keyboard.
 - Triangle deletes a save in the main menu's list.
+- Saving shows a list of your saves with their dates, and a progress bar.
 
 ## If something goes wrong
 

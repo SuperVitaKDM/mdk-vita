@@ -391,6 +391,7 @@ namespace Mdk::Game::Menu
             }
 
             _items->AddItem(std::format("{}  (Level {})", name, GameState::IndexOf(save->Level) + 1), [this, name] { Load(name); });
+            _items->AddNote(SaveGames::When(save->Time));
         }
 
         _items->AddItem("Back", [this] { ShowMain(); });
@@ -413,6 +414,11 @@ namespace Mdk::Game::Menu
         }
 
         _state.Load(*save);
+        if (name != SaveGames::LastGame)
+        {
+            _state.QuickSlot = name;
+        }
+
         Console::WriteLine(std::format("Loaded game {}: level {}", name, save->Level));
         _next = save->Kind == SaveKind::BeforeLevel ? Event::Briefing : Event::Play;
     }

@@ -4,6 +4,10 @@
 #include <memory>
 #include <string>
 #include <string_view>
+#include <vector>
+
+#include "core/Drawing.h"
+#include "core/Numerics.h"
 
 #include "engine/platform/Window.h"
 #include "game/flow/SaveGames.h"
@@ -30,9 +34,13 @@ namespace Mdk::Game::Menu
     public:
         static constexpr int NameLength = 8;
 
-        // Asks whether to save `save`, offering `name`.
+        // Asks whether to save `save`; then, when there are saves, which to write over (the port's own: the
+        // original asks for the name each time), `last` chosen first. A new one is offered `name`, or a
+        // free one.
+        //   Save Game? ─Yes─► the list ─┬─ New save ─► the name ─┬─► saves
+        //                               └─ a save ─► Overwrite?  ┘
         SavePrompt(Ui& ui, std::shared_ptr<Fonts> fonts, const Flow::SaveGames& saves, const Flow::SaveGame& save,
-            const std::string& name);
+            const std::string& name, const std::string& last = "");
 
         // Read-only outside (C#: private set).
         bool Closed() const { return _closed; }
@@ -53,14 +61,38 @@ namespace Mdk::Game::Menu
         void Draw();
 
     private:
-        enum class Stage { Ask, Name };
+        enum class Stage { Ask, List, Overwrite, Name, Saving };
 
         static constexpr float TicksPerSecond = 30.f;
         static constexpr float RowY = 175.f;
         static constexpr float RowHeight = 36.f;
         // The rows under the pointer start 26 above the first baseline.
         static constexpr float RowTop = RowY - RowHeight + 10.f;
-        static constexpr std::array<const char*, 2> Answers{"ABORT2", "ABORT3"};
+        // The list: its title at TitleY, then the rows; more of them scroll.
+        static constexpr std::string_view NewSave = "New save";
+        static constexpr std::string_view ListHint = "Cross: choose   Circle: back";
+        static constexpr float ListY = 72.f;
+        static constexpr float ListRow = 30.f;
+        static constexpr int ListRows = 8;
+        static constexpr float ListNameX = 30.f;
+        static constexpr float ListWhenX = 382.f;
+        static constexpr float ListSmall = 0.6f;
+        static constexpr float ListLarge = 0.8f;
+        static constexpr RectangleF ListBar{590.f, 50.f, 4.f, 240.f};
+        // Saving: its text and the bar, as the loading screen's.
+        static constexpr float SavingY = 200.f;
+        static constexpr float PercentY = 260.f;
+        static constexpr float SavingWhenY = 225.f;
+        // The question with the time under it, over the answers.
+        static constexpr float OverwriteY = 112.f;
+        static constexpr float WhenY = 134.f;
+        static constexpr RectangleF Bar{10.f, 290.f, 580.f, 20.f};
+        static constexpr Vector4 BarFill{0.f, 1.f, 0.f, 1.f};
+        static constexpr Vector4 BarFrame{0.f, 151.f / 255.f, 0.f, 1.f};
+        // A save is small: the bar takes this long (seconds) to be seen, then stays full a moment.
+        static constexpr float SavingTime = 0.6f;
+        static constexpr float FullTime = 0.25f;
+        static constexpr std::string_view Failed = "Couldn't save. Is the memory card full?";
         static constexpr int Yes = 0;
         static constexpr float Small = 0.65f;
         static constexpr float GrowTicks = 5.f;
@@ -88,11 +120,33 @@ namespace Mdk::Game::Menu
         int _selected = Yes;
         float _grow = 0;
         std::string _name;
+        // The list's saves (its rows after New save), the row chosen and the first shown.
+        std::vector<Flow::SaveGames::Entry> _entries;
+        int _row = 0;
+        int _top = 0;
+        // The save to write over.
+        Flow::SaveGames::Entry _over;
         int _cursor = 0;
         float _ticks = 0;
         float _held = 0;
         bool _closed = false;
         bool _saved = false;
+        bool _failed = false;
+        float _saving = 0;
+        std::unique_ptr<Flow::SaveGames::Writer> _writer;
+
+        // The answers of Ask and Overwrite.
+        std::vector<std::vector<byte>> Answers() const;
+
+        // To the list, or with no saves to the name.
+        void OpenList();
+
+        void ChooseRow(Engine::Platform::Input& input);
+
+        void DrawList();
+
+        // Writes on, up to the bar's end; then closes.
+        void KeepSaving(float delta);
 
         // Yes or No: up and down or the mouse choose, Enter, Space or a click confirms, Esc says no.
         void Ask(Engine::Platform::Input& input);
@@ -117,7 +171,12 @@ namespace Mdk::Game::Menu
 
         void Save();
 
-        // A line centred at row `row`, scaled about its centre.
-        void DrawLine(const std::string& name, int row, float scale);
+        void DrawSaving();
+
+        // A line centred on baseline `y`, scaled about its centre.
+        void DrawLine(const std::vector<byte>& text, float y, float scale);
+
+        // The same in the small font.
+        void DrawSmall(const std::string& text, float y);
     };
 }

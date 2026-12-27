@@ -7,7 +7,7 @@ project(mdk_real C CXX)
 include("$ENV{VITASDK}/share/vita.cmake" REQUIRED)
 set(VITA_APP_NAME "MDK Vita")
 set(VITA_TITLEID "MDKR00001")
-set(VITA_VERSION "02.19")
+set(VITA_VERSION "02.20")
 # The memory of a big game (365 MB).
 set(VITA_MKSFOEX_FLAGS "${VITA_MKSFOEX_FLAGS} -d ATTRIBUTE2=12")
 set(CMAKE_CXX_STANDARD 20)
@@ -17,7 +17,7 @@ add_executable(mdk_real ${SRCS} Embedded.cpp ${ROOT}/third_party/miniz/miniz.c l
 target_include_directories(mdk_real PRIVATE ${ROOT}/src ${ROOT}/third_party/nlohmann ${ROOT}/third_party/miniz ${ROOT}/third_party/libdeflate ${ROOT}/third_party/SDL/include)
 target_compile_definitions(mdk_real PRIVATE MDK_GL NDEBUG MDK_TITLE_ID="${VITA_TITLEID}")
 target_compile_options(mdk_real PRIVATE -O2 -w -fwrapv -ffp-contract=off -fno-strict-aliasing $<$<COMPILE_LANGUAGE:CXX>:-Wno-psabi> $<$<COMPILE_LANGUAGE:CXX>:-Wno-changes-meaning>)
-target_link_libraries(mdk_real vitaGL vitashark mathneon SceShaccCg_stub SceShaccCgExt taihen_stub SceKernelDmacMgr_stub SceSysmodule_stub SceGxm_stub SceDisplay_stub SceCtrl_stub SceAppMgr_stub SceCommonDialog_stub SceTouch_stub SceAudio_stub ScePower_stub SceLibKernel_stub pthread stdc++ z m c)
+target_link_libraries(mdk_real vitaGL vitashark mathneon SceShaccCg_stub SceShaccCgExt taihen_stub SceKernelDmacMgr_stub SceSysmodule_stub SceGxm_stub SceDisplay_stub SceCtrl_stub SceAppMgr_stub SceCommonDialog_stub SceTouch_stub SceAudio_stub ScePower_stub SceRtc_stub SceLibKernel_stub pthread stdc++ z m c)
 # Unsafe: the setup writes the bubble in ur0:appmeta (src/vita/Artwork.h).
 vita_create_self(eboot.bin mdk_real UNSAFE)
 # The bubble's pictures, where there are some.
