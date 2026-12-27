@@ -10,10 +10,6 @@
 #include "core/DotNet.h"
 #include "core/Files.h"
 
-#if defined(__vita__)
-#include <psp2/rtc.h>
-#endif
-
 namespace Mdk::Game::Flow
 {
     namespace
@@ -176,25 +172,6 @@ namespace Mdk::Game::Flow
         {
             return "";
         }
-
-#if defined(__vita__)
-        SceDateTime clock{};
-        clock.year = static_cast<unsigned short>(year);
-        clock.month = static_cast<unsigned short>(month);
-        clock.day = static_cast<unsigned short>(day);
-        clock.hour = static_cast<unsigned short>(hour);
-        clock.minute = static_cast<unsigned short>(minute);
-        clock.second = static_cast<unsigned short>(second);
-        SceRtcTick utc{}, local{};
-        if (sceRtcGetTick(&clock, &utc) >= 0 && sceRtcConvertUtcToLocalTime(&utc, &local) >= 0 && sceRtcSetTick(&clock, &local) >= 0)
-        {
-            year = clock.year;
-            month = clock.month;
-            day = clock.day;
-            hour = clock.hour;
-            minute = clock.minute;
-        }
-#endif
 
         static constexpr const char* Months[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
         return std::format("{} {}, {}  {}:{:02} {}", Months[month - 1], day, year, hour % 12 == 0 ? 12 : hour % 12, minute, hour < 12 ? "AM" : "PM");

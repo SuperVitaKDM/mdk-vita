@@ -93,8 +93,8 @@ namespace Mdk::Game::Flow
         // `name` when no save has it, else the first free of SAVE1, SAVE2...
         std::string FreeName(const std::string& name) const;
 
-        // A save's Time for people ("Dec 26, 2026  6:15 PM"), empty when it doesn't tell. The Vita keeps it
-        // in UTC, and it's shown in its own time zone.
+        // A save's Time for people ("Dec 26, 2026  6:15 PM"), empty when it doesn't tell: it's
+        // in the clock's own time zone already, the Vita's too.
         static std::string When(const std::string& time);
 
         // A save, or null when it's missing or invalid.
